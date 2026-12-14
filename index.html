@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Back to Coin Rocket Business</title>
+<style>body{font-family:system-ui,sans-serif;background:#FAF7F0;color:#1B1F3B;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#C2410C;font-weight:700}</style>
+</head>
+<body>
+<!-- Xero only sends people back to an https address. This page passes the one-time code straight on to the app
+     (coinrocketbiz://xero?code=…&state=…). It loads nothing else, sends nothing anywhere and keeps nothing.
+     The code is useless without the secret that stays on the phone that asked (PKCE). -->
+<p>Taking you back to the app…<br><a id="go" href="#">Open Coin Rocket Business</a></p>
+<script>
+  var target = 'coinrocketbiz://xero' + location.search;
+  document.getElementById('go').href = target;
+  location.replace(target);
+</script>
+</body>
+</html>
